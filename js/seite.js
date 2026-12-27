@@ -43,7 +43,7 @@ const seiten = {
 const start = $('#start'), seite = $('#seite');
 
 function zeigeSeite(erstesMal = false) {
-  const ziel = decodeURIComponent(location.hash.slice(1));
+  const ziel = location.hash.slice(1);
   const p = produkt(ziel);
   const andere = Object.hasOwn(seiten, ziel) ? seiten[ziel] : null;
   const vorher = document.body.dataset.seite;

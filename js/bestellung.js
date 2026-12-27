@@ -12,14 +12,18 @@ function uebersicht(teil, artikel) {
 
 /* ---------- Bestellseite ---------- */
 
-// Dieselben Regeln prüft Make noch einmal
+// Dieselben Regeln prüft Make noch einmal. Links sind nirgends erlaubt,
+// sonst könnten Fremde über das Formular Werbung verschicken.
+const link = /[<>@]|\/\/|www|\.[a-z]{2}/i;
 const regeln = {
   name: w => !w ? 'Bitte geben Sie Ihren Namen ein.'
-    : /[<>@/:=+]|www|\.[a-z]{2}/.test(w) ? 'Bitte geben Sie nur Ihren Namen ein, ohne Links und Sonderzeichen.' : '',
-  email: w => /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;.]{2,}$/.test(w) ? '' : 'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.de.',
-  strasse: w => w ? '' : 'Bitte geben Sie Straße und Hausnummer ein.',
+    : link.test(w) || /[/:=+]/.test(w) ? 'Bitte geben Sie nur Ihren Namen ein, ohne Links und Sonderzeichen.' : '',
+  email: w => /^[\w%+-]+(\.[\w%+-]+)*@([a-z\d]([a-z\d-]*[a-z\d])?\.)+[a-z]{2,}$/i.test(w) ? '' : 'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@beispiel.de.',
+  strasse: w => !w ? 'Bitte geben Sie Straße und Hausnummer ein.'
+    : link.test(w) ? 'Bitte geben Sie nur Straße und Hausnummer ein, ohne Links.' : '',
   plz: w => /^\d{5}$/.test(w) ? '' : 'Bitte 5 Ziffern eingeben.',
-  ort: w => w ? '' : 'Bitte geben Sie den Ort ein.',
+  ort: w => !w ? 'Bitte geben Sie den Ort ein.'
+    : link.test(w) ? 'Bitte geben Sie nur den Ort ein, ohne Links.' : '',
 };
 
 let eingaben = {}; // bleibt erhalten, wenn man die Seite kurz verlässt
