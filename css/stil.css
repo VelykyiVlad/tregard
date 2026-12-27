@@ -1,0 +1,253 @@
+/* Farben kommen aus den Produktfotos: Nacht, Tisch, Lampenlicht */
+@font-face{font-family:Titel;font-display:swap;src:url(../fonts/libre-caslon-display-latin-400-normal.woff2)}
+@font-face{font-family:Lauftext;font-display:swap;src:url(../fonts/libre-caslon-text-latin-400-normal.woff2)}
+
+:root{
+  color-scheme:dark;
+  --nacht:#0f0905; --tisch:#20160e; --sand:#efe0cb; --matt:#bda88f; --lampe:#e6a65c;
+  --rand:clamp(16px,3.4vw,56px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nacht);color:var(--sand);font:400 16px/1.65 Lauftext,Georgia,serif;font-synthesis:none;font-variant-ligatures:no-common-ligatures;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
+main{flex:1}
+[hidden]{display:none!important}
+a,button{color:inherit;font:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block}
+:focus-visible{outline:2px solid var(--lampe);outline-offset:4px}
+h1:focus{outline:none}
+h1,h2{font:400 1em/1.08 Titel,Georgia,serif;letter-spacing:-.01em;margin:0}
+b{font-weight:400}
+ul{list-style:none;margin:0;padding:0}
+h1:focus,h2:focus{outline:none}
+
+/* Kopf */
+.kopf{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px calc(var(--rand) - 12px)}
+.kopf a,.kopf button{min-height:44px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.kopf a:hover,.kopf button:hover{color:var(--lampe)}
+.kopf nav{display:flex;margin-left:auto}
+.marke{font:400 28px/1 Titel,Georgia,serif}
+[data-seite=start] .marke{display:none}
+
+/* Erster Bildschirm */
+.buehne{position:relative;height:100svh;min-height:480px;overflow:hidden;isolation:isolate}
+/* Die Szene füllt den Bildschirm wie object-fit:cover. Weil sie ein eigener Kasten ist, sitzt der Name in jeder Größe genau auf dem Monitor. */
+.szene{--form:1.6;--oben:.25;position:absolute;z-index:-1;width:max(100vw,100svh*var(--form));aspect-ratio:var(--form);left:50%;top:calc(var(--oben)*100%);translate:-50% calc(var(--oben)*-100%);container-type:inline-size}
+.szene img{position:absolute;inset:0;width:100%;height:100%}
+/* Auslauf in den Seitenhintergrund, am unteren Rand des sichtbaren Ausschnitts */
+.szene picture::after{content:"";position:absolute;left:0;right:0;bottom:calc((max(100vw/var(--form),100svh) - 100svh)*(1 - var(--oben)) - 1px);height:22svh;background:linear-gradient(transparent,rgba(15,9,5,.18) 35%,rgba(15,9,5,.62) 72%,var(--nacht))}
+.schirm{position:absolute;inset:9.7% 28.2% 59.4%;display:grid;align-content:center;justify-items:center;white-space:nowrap}
+.schirm h1{font-size:13.4cqw;line-height:.95;margin:0;letter-spacing:-.015em}
+.runter{position:absolute;bottom:0;left:50%;translate:-50% 0;display:grid;justify-items:center;gap:10px;text-decoration:none;font-size:15px;padding:12px 12px 0}
+.runter i{width:1px;height:52px;background:rgba(239,224,203,.25);position:relative;overflow:hidden}
+.runter i::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,var(--lampe));animation:tropfen 2.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes tropfen{from{translate:0 -100%}70%,to{translate:0 100%}}
+
+/* Einziger großer Auftritt: die Lampe geht an */
+.szene img{animation:an 2.4s cubic-bezier(.3,0,.2,1) both}
+.schirm h1{animation:an 1.6s .5s ease-out both}
+.runter{animation:an 1.2s 1.3s ease-out both}
+@keyframes an{from{opacity:0}}
+
+/* Foto mit Drehen. Die Ränder laufen in den Hintergrund aus. */
+.foto{margin:0;display:grid;justify-items:center}
+.rahmen{position:relative;display:block;width:100%;padding:0;aspect-ratio:10/7;-webkit-mask:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 4%,rgba(0,0,0,.6) 10%,#000 17%,#000 83%,rgba(0,0,0,.6) 90%,rgba(0,0,0,.12) 96%,transparent),linear-gradient(transparent,rgba(0,0,0,.3) 16%,#000 38%,#000 66%,rgba(0,0,0,.62) 80%,rgba(0,0,0,.14) 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 4%,rgba(0,0,0,.6) 10%,#000 17%,#000 83%,rgba(0,0,0,.6) 90%,rgba(0,0,0,.12) 96%,transparent),linear-gradient(transparent,rgba(0,0,0,.3) 16%,#000 38%,#000 66%,rgba(0,0,0,.62) 80%,rgba(0,0,0,.14) 94%,transparent);mask-composite:intersect}
+.rahmen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rahmen:focus-visible{outline:none}
+.rahmen:focus-visible+.drehen{color:var(--lampe)}
+.drehen{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;color:var(--matt);margin-top:-22px;position:relative}
+.drehen:hover{color:var(--lampe)}
+.drehen svg{transition:rotate .9s ease-in-out}
+.drehen:active svg{rotate:-50deg}
+
+/* Holz wählen */
+.holz{border:0;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:10px 26px}
+.holz legend{padding:0;margin-bottom:10px;color:var(--matt)}
+.holz label{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+.holz input{position:absolute;opacity:0;width:1px;height:1px}
+.holz img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px var(--nacht),0 0 0 4px transparent;transition:box-shadow .3s}
+.holz span{color:var(--matt);transition:color .3s}
+.holz label:hover span,.holz input:checked~span{color:var(--sand)}
+.holz input:checked~img{box-shadow:0 0 0 3px var(--nacht),0 0 0 5px var(--lampe)}
+.holz input:focus-visible~span{outline:2px solid var(--lampe);outline-offset:5px}
+
+.preis{font-size:26px;margin:0;line-height:1.2}
+.weiter{min-height:48px;display:inline-flex;align-items:center;padding:0;font-size:18px;text-decoration:underline;text-decoration-color:var(--lampe);text-decoration-thickness:1px;text-underline-offset:8px}
+.weiter:hover{color:var(--lampe)}
+
+/* Produkte: erst alle drei nebeneinander, nach dem Klick eines mit kurzer Karte.
+   Ort und Größe der Stücke rechnet js/karussell.js */
+#produkte{--bild:min(46vw,100svh,1100px);position:relative;height:100svh;min-height:520px;overflow:clip}
+.wahlzeile{position:absolute;left:0;right:0;top:clamp(36px,9svh,96px);margin:0;text-align:center;font:400 clamp(28px,2.6vw,42px)/1.2 Titel,Georgia,serif;transition:opacity .4s}
+.flaeche{position:absolute;inset:0;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none}
+.flaeche.zieht,.flaeche.zieht *{cursor:grabbing}
+.stueck{position:absolute;left:50%;top:50%;width:var(--bild);will-change:transform}
+.stueck .drehen{opacity:0;pointer-events:none;transition:opacity .4s}
+.titel{position:absolute;left:0;right:0;top:calc(100% - 44px);margin:0;text-align:center;font:400 clamp(24px,2.1vw,34px)/1.2 Titel,Georgia,serif;transition:opacity .3s,color .3s;pointer-events:none}
+.stueck:hover .titel{color:var(--lampe)}
+.stueck .rahmen:focus-visible~.titel,.foto:has(.rahmen:focus-visible)~.titel{outline:2px solid var(--lampe);outline-offset:4px}
+.pfeil{position:absolute;z-index:12;top:50%;translate:0 -50%;width:96px;height:96px;display:grid;place-items:center;transition:opacity .3s,color .3s,translate .3s}
+.pfeil:hover{color:var(--lampe)}
+.pfeil.links{left:clamp(0px,1.4vw,24px)}.pfeil.rechts{right:clamp(0px,1.4vw,24px)}
+.pfeil.links:hover{translate:-6px -50%}.pfeil.rechts:hover{translate:6px -50%}
+
+[data-stand=offen] .flaeche{cursor:default;touch-action:auto}
+[data-stand=offen] .drehen{opacity:1;pointer-events:auto}
+[data-stand=offen] :is(.wahlzeile,.titel,.pfeil){opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+[data-stand=offen] .rahmen:focus-visible~.titel{outline:0}
+
+.karten{position:absolute;z-index:13;right:0;top:50%;translate:0 -50%;width:36vw;padding-right:var(--rand);display:grid;pointer-events:none}
+.karte{grid-area:1/1;visibility:hidden;opacity:0;translate:36px 0;transition:opacity .25s,translate .25s,visibility 0s .25s}
+.karte.aktiv{visibility:visible;opacity:1;translate:0;pointer-events:auto;transition:opacity .5s .22s,translate .6s .22s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.karte h2{font-size:clamp(38px,3.7vw,68px);margin-bottom:18px}
+.karte .kurz{margin:0 0 26px;max-width:36ch;color:var(--matt)}
+.karte .abschluss{display:flex;align-items:baseline;gap:34px}
+.zu{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0;margin-bottom:14px;color:var(--matt)}
+.zu:hover{color:var(--lampe)}
+
+/* Detailseite */
+.oben{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;gap:clamp(8px,2vw,40px);padding:76px var(--rand) clamp(32px,5vw,72px) 0;min-height:min(100svh,900px)}
+.oben h1{font-size:clamp(40px,4vw,70px);margin-bottom:16px}
+.oben .preis{margin-bottom:26px}
+.text{color:var(--matt);max-width:42ch;margin-bottom:28px}
+.text p{margin:0 0 12px}
+.masse{background:var(--tisch);padding:clamp(48px,7vw,104px) var(--rand);display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.masse h2{font-size:clamp(32px,3vw,50px);margin-bottom:26px}
+.zeichnung svg{display:block;width:100%;height:auto;max-width:820px;margin:auto;overflow:visible}
+.zeichnung .form{fill:none;stroke:var(--sand);stroke-width:1.1}
+.zeichnung .mass{fill:none;stroke:var(--lampe);stroke-width:.7}
+.zeichnung .naht{fill:none;stroke:var(--matt);stroke-width:.8;stroke-dasharray:3.5 2.5}
+.zeichnung .licht-leiste{fill:none;stroke:var(--lampe);stroke-width:4}
+.zeichnung text{fill:var(--sand);font-size:10.5px;text-anchor:middle}
+.zeichnung .links{text-anchor:start}.zeichnung .rechts{text-anchor:end}
+.zeichnung [viewBox^="-72"] text{font-size:16px}
+.zeichnung [viewBox^="-60"] text{font-size:13px}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:9px 0}
+dt{color:var(--matt)}dd{margin:0}
+.hinweis{color:var(--matt);font-size:15px;margin:22px 0 0;max-width:40ch}
+.zurueck{padding:clamp(28px,4vw,56px) var(--rand)}
+
+/* Warenkorb: Tafel von rechts */
+#korbtafel{position:fixed;inset:0 0 0 auto;width:min(480px,100vw);height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--tisch);color:var(--sand);translate:100% 0;transition:translate .45s cubic-bezier(.3,0,.1,1),display .45s allow-discrete,overlay .45s allow-discrete}
+#korbtafel[open]{translate:0 0}
+@starting-style{#korbtafel[open]{translate:100% 0}}
+#korbtafel::backdrop{background:rgba(8,4,2,.62)}
+.tafel{min-height:100%;padding:22px clamp(18px,5vw,34px) 34px;display:flex;flex-direction:column}
+.tafelkopf{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.tafelkopf h2{font-size:38px}
+.schliessen{min-height:44px;padding:0 0 0 12px;color:var(--matt)}
+.schliessen:hover,.entfernen:hover{color:var(--lampe)}
+.korbmeldung{margin:0;color:var(--lampe)}
+.korbmeldung:not(:empty){margin-bottom:10px}
+.korbende{margin-top:auto;padding-top:20px}
+
+.zeile-produkt{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0}
+.zeile-produkt img{width:104px;height:74px;object-fit:cover;border-radius:3px}
+.zeile-produkt b,.zeile-produkt div>span{display:block}
+.zeile-produkt b{font-size:17px;line-height:1.35}
+.zeilenholz,.anzahl{color:var(--matt);font-size:15px}
+.zeilenpreis{white-space:nowrap}
+.menge{display:flex;align-items:center;margin:4px 0 0 -14px}
+.menge button{min-width:44px;min-height:44px;padding:0;font-size:20px}
+.menge button:hover{color:var(--lampe)}
+.menge button:disabled{opacity:.35;color:inherit;cursor:default}
+.menge span{min-width:1.6em;text-align:center}
+.menge .entfernen{font-size:15px;color:var(--matt);padding:0 10px}
+.gesamt{display:flex;justify-content:space-between;gap:16px;margin:10px 0 18px;padding-top:16px;border-top:1px solid rgba(239,224,203,.22);font-size:22px}
+
+/* Seiten mit Text und Formular */
+.blatt{max-width:1180px;margin:auto;padding:clamp(104px,14vh,150px) var(--rand) clamp(56px,8vw,110px)}
+.blatt h1{font-size:clamp(40px,5vw,76px);margin-bottom:clamp(24px,3.4vw,48px);overflow-wrap:anywhere}
+.schmal,.text-seite{max-width:760px}
+.schmal{font-size:18px}
+.spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,7vw,110px);align-items:start}
+.spalten p:first-child{margin-top:0}
+.liste li:first-child{padding-top:0}
+.klein{font-size:15px;color:var(--matt);max-width:58ch}
+.text-seite h2{font-size:30px;margin:40px 0 10px}
+.text-seite p,.text-seite li{max-width:68ch}
+.text-seite ul{list-style:disc;padding-left:1.2em}
+.text-seite li{margin-bottom:8px}
+.blatt a:not(.weiter),.fuss a{text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--lampe)}
+.blatt a:hover,.fuss a:hover{color:var(--lampe)}
+
+.feld{margin:0 0 18px}
+.feld label{display:block;margin-bottom:6px}
+.feld input,.feld textarea{width:100%;min-height:50px;padding:12px 14px;background:var(--tisch);color:var(--sand);border:1px solid #7d6850;border-radius:3px;font:inherit;resize:vertical}
+.feld input:focus,.feld textarea:focus{outline:2px solid var(--lampe);outline-offset:1px}
+.feld [aria-invalid=true]{border-color:#ff9f80}
+.fehler,.sendefehler{color:#ffb097}
+.fehler{display:block;font-size:15px;line-height:1.45}
+.fehler:not(:empty){margin-top:6px}
+.sendefehler{margin:0}
+.sendefehler:not(:empty){margin:18px 0}
+.ortszeile{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:16px}
+.falle{position:absolute;left:-9999px}
+.absenden{margin-top:8px}
+.absenden:disabled{color:var(--matt);cursor:progress}
+:not(form)[data-bei],form[data-bei]{display:none}
+[data-stand=laeuft] [data-bei~=laeuft],[data-stand=fertig] [data-bei~=fertig],[data-stand=fehler] [data-bei~=fehler],[data-stand=ohne-code] [data-bei~=ohne-code],[data-stand=offen] [data-bei~=offen]{display:block}
+
+.sterne{border:0;padding:0;margin:0 0 26px;display:flex}
+.sterne legend{padding:0;margin-bottom:8px}
+.sterne input{position:absolute;opacity:0;width:1px;height:1px}
+.sterne label{width:52px;height:52px;cursor:pointer;background:var(--lampe);--stern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z'/%3E%3C/svg%3E") center/36px no-repeat;-webkit-mask:var(--stern);mask:var(--stern);transition:background .2s}
+.sterne span{position:absolute;clip-path:inset(50%)}
+/* Alle Sterne nach dem gewählten bleiben dunkel */
+.sterne:not(:has(:checked)) label,.sterne label:has(:checked)~label{background:#6b563f}
+.sterne:has(label:hover) label{background:var(--lampe)}
+.sterne:has(label:hover) label:hover~label{background:#6b563f}
+.sterne:has(:focus-visible){outline:2px solid var(--lampe);outline-offset:6px}
+
+/* Fuß */
+.fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding:26px var(--rand) 34px;color:var(--matt);font-size:15px}
+.fuss p{margin:0;display:flex;flex-wrap:wrap;gap:0 28px}
+.fuss a{min-height:44px;display:inline-flex;align-items:center}
+.fuss p:first-child{align-items:center}
+
+/* Beim Wechsel zur Detailseite bleibt das Foto stehen, der Rest blendet um */
+#start .stueck.aktiv .rahmen,#seite .rahmen{view-transition-name:produktfoto}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+
+@media(max-width:860px){
+  .oben,.masse,.spalten{grid-template-columns:minmax(0,1fr)}
+  .oben{padding:64px 0 48px;min-height:0;align-items:start}
+  .oben>div{padding:0 var(--rand)}
+  .oben .rahmen{width:min(118%,125svh)}
+  .oben .foto{overflow:hidden}
+  .zeichnung text,.zeichnung [viewBox] text{font-size:15px}
+  .zeichnung [viewBox^="-72"] text{font-size:19px}
+}
+@media(max-aspect-ratio:1/1){
+  .szene{--form:.5;--oben:.63}
+  .schirm{inset:25.8% 14.4% 58.5%}
+  .schirm h1{font-size:21.5cqw}
+  .runter{font-size:0;gap:0}
+  .runter i{height:30px}
+}
+/* Produkte im Hochformat: Karte unter dem Foto */
+@media(max-width:860px) and (max-aspect-ratio:1/1){
+  #produkte{--bild:min(74vw,58svh);height:auto;min-height:max(100svh,560px);display:grid;align-items:end}
+  .wahlzeile{top:clamp(40px,11svh,120px)}
+  .titel{top:calc(100% - 14px);font-size:28px}
+  .stueck:not(.aktiv) .titel{opacity:0}
+  .pfeil{top:auto;bottom:clamp(64px,15svh,150px);translate:0 0}
+  .pfeil.links{left:calc(50% - 116px)}.pfeil.rechts{right:calc(50% - 116px)}
+  .pfeil:hover{translate:0 0!important}
+  .karten{position:relative;right:auto;top:auto;translate:none;width:100%;padding:calc(var(--bild)*.84 + 78px) var(--rand) 28px;align-self:start}
+  .karte{translate:0 36px}
+}
+/* Telefon quer: alles etwas enger */
+@media(max-height:480px){
+  #produkte{--bild:min(44vw,92svh);min-height:340px}
+  .wahlzeile{top:12px;font-size:22px}
+  .karte h2{font-size:32px;margin-bottom:8px}
+  .karte .kurz{margin-bottom:10px;font-size:15px;line-height:1.45}
+  .karte .holz{margin-bottom:8px}
+  .karte .holz legend{display:none}
+  .zu{margin-bottom:2px;min-height:44px}
+}
+@media(min-width:1800px){body{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after,::view-transition-group(*){animation:none!important;transition:none!important}}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tregard: Holz für den Schreibtisch</title>
+<meta name="claude:search" content="Preview of Tregard, a German demo shop for three wooden desk objects: organizer, wrist rest and monitor stand. Dark opening screen lit by a warm lamp, a product carousel, detail pages in walnut or dark oak, cart, demo order form and privacy page. No real sales.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f0905">
+<link rel="icon" href="img/holz-nussbaum.webp">
+<link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-seite="start">
+
+<header class="kopf">
+  <a class="marke" href="#start">Tregard</a>
+  <nav aria-label="Hauptmenü">
+    <a href="#produkte">Produkte</a>
+    <button id="korb" type="button" aria-label="Warenkorb, 0 Artikel">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3.5 7.5h15l-1.2 11H4.7zM7.5 9.5V6a3.5 3.5 0 0 1 7 0v3.5"/></svg>
+      <span aria-hidden="true">0</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <div id="start">
+    <section class="buehne">
+      <div class="szene">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="img/arbeitsplatz-hoch-m.webp 640w, img/arbeitsplatz-hoch.webp 1100w" sizes="max(100vw, 50svh)">
+          <img src="img/arbeitsplatz-quer.webp" srcset="img/arbeitsplatz-quer-m.webp 1300w, img/arbeitsplatz-quer.webp 2200w" sizes="max(100vw, 160svh)" alt="Schreibtisch am Abend mit Monitorständer, Handballenauflage und Organizer aus Nussbaum">
+        </picture>
+        <div class="schirm">
+          <h1>Tregard</h1>
+        </div>
+      </div>
+      <a class="runter" href="#produkte">Nach unten scrollen<i></i></a>
+    </section>
+    <section id="produkte" aria-label="Produkte" data-stand="reihe">
+      <p class="wahlzeile">Wählen Sie ein Stück aus.</p>
+      <div class="flaeche"></div>
+      <button class="pfeil links" type="button" aria-label="Vorheriges Produkt"><svg width="46" height="22" viewBox="0 0 46 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M45 11H1.5M11 1.5 1.5 11 11 20.5"/></svg></button>
+      <button class="pfeil rechts" type="button" aria-label="Nächstes Produkt"><svg width="46" height="22" viewBox="0 0 46 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 11h43.500M35 1.5 44.5 11 35 20.5"/></svg></button>
+      <div class="karten"></div>
+    </section>
+  </div>
+  <div id="seite" hidden></div>
+</main>
+
+<footer class="fuss">
+  <p>Demo-Projekt, kein echter Shop, kein Verkauf.</p>
+  <p><a href="mailto:velykyi.vladyslav1@gmail.com">velykyi.vladyslav1@gmail.com</a> <a href="#datenschutz">Datenschutz</a></p>
+</footer>
+
+<dialog id="korbtafel" aria-labelledby="korbtitel">
+  <div class="tafel">
+    <div class="tafelkopf">
+      <h2 id="korbtitel" tabindex="-1" autofocus>Warenkorb</h2>
+      <button class="schliessen" type="button">Schließen</button>
+    </div>
+    <p class="korbmeldung" role="status"></p>
+    <ul class="korbliste"></ul>
+    <div class="korbleer">
+      <p>Ihr Warenkorb ist noch leer.</p>
+      <a class="weiter" href="#produkte">Produkte ansehen</a>
+    </div>
+    <div class="korbende">
+      <p class="gesamt"><span>Summe</span> <span class="korbsumme"></span></p>
+      <a class="weiter" href="#bestellung">Zur Bestellung</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Vorlagen: js/seite.js füllt sie mit den Daten aus js/produkte.js -->
+<template id="vorlage-foto">
+  <div class="foto">
+    <button class="rahmen" type="button" aria-label="Produkt drehen"></button>
+    <button class="drehen" type="button" tabindex="-1" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M18.5 11a7.5 7.5 0 1 1-2.4-5.500M16.5 2v3.900h-3.9"/></svg>
+      Drehen
+    </button>
+  </div>
+</template>
+
+<template id="vorlage-holz"><fieldset class="holz"><legend>Holz</legend></fieldset></template>
+<template id="vorlage-holz-knopf"><label><input type="radio"><img alt="" width="44" height="44"><span></span></label></template>
+
+<template id="vorlage-stueck"><div class="stueck"><p class="titel" aria-hidden="true"></p></div></template>
+
+<template id="vorlage-karte">
+  <article class="karte">
+    <button class="zu" type="button"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg>Alle Produkte</button>
+    <h2 tabindex="-1"></h2>
+    <p class="kurz"></p>
+    <div class="abschluss"><p class="preis"></p><a class="weiter details">Details</a></div>
+  </article>
+</template>
+
+<template id="vorlage-detail">
+  <article>
+    <section class="oben">
+      <div>
+        <h1 tabindex="-1"></h1>
+        <p class="preis"></p>
+        <div class="text"></div>
+        <button class="weiter kaufen" type="button">In den Warenkorb</button>
+      </div>
+    </section>
+    <section class="masse">
+      <div class="zeichnung"></div>
+      <div>
+        <h2>Maße und Material</h2>
+        <dl></dl>
+        <p class="hinweis"></p>
+      </div>
+    </section>
+    <p class="zurueck"><a class="weiter" href="#produkte">Zurück zu den Produkten</a></p>
+  </article>
+</template>
+
+<!-- Maßzeichnung: 1 Einheit = 1 Millimeter, Maße aus dem 3D-Modell -->
+<template id="zeichnung-organizer">
+  <svg viewBox="-46 -32 412 292" role="img" aria-label="Organizer von oben und von vorn: 36 cm breit, 20 cm tief, 1,9 cm hoch">
+    <g class="form">
+      <rect width="360" height="200" rx="30"/>
+      <rect x="11" y="11" width="92" height="178" rx="19"/>
+      <rect x="111" y="11" width="122" height="178" rx="19"/>
+      <rect x="241" y="11" width="40" height="178" rx="19"/>
+      <rect x="289" y="11" width="60" height="85" rx="19"/>
+      <rect x="289" y="104" width="60" height="85" rx="19"/>
+      <rect y="232" width="360" height="19" rx="3"/>
+    </g>
+    <path class="mass" d="M0-14H360M0-19v10M360-19v10M-16 0V200M-21 0h10M-21 200h10M-16 232v19M-21 232h10M-21 251h10"/>
+    <text x="180" y="-20">36 cm</text>
+    <text transform="translate(-24 100) rotate(-90)">20 cm</text>
+    <text x="180" y="245.5">1,9 cm hoch</text>
+    <text x="57" y="104">Telefon</text>
+    <text x="172" y="104">Notizbuch</text>
+    <text transform="translate(264.5 100) rotate(-90)">Stifte</text>
+    <text x="319" y="57">Kleines</text>
+    <text x="319" y="150">Kleines</text>
+  </svg>
+</template>
+
+<template id="zeichnung-handballenauflage">
+  <svg viewBox="-60 -32 520 220" role="img" aria-label="Handballenauflage von oben und von der Seite: 44 cm breit, 9 cm tief, 2 cm hoch">
+    <g class="form">
+      <rect width="440" height="92" rx="26"/>
+      <rect x="4" y="4" width="432" height="84" rx="22"/>
+      <path d="M174 152V141.500Q174 139.5 176 139.300L264 137Q266 137 266 139V152Q266 154 264 154H176Q174 154 174 152Z"/>
+      <path d="M178 139.200C181 134.5 190 134 200 133.700L240 132.700C250 132.5 259 132.5 262 137"/>
+    </g>
+    <rect class="naht" x="9.2" y="9.2" width="421.6" height="73.6" rx="17"/>
+    <path class="mass" d="M0-14H440M0-19v10M440-19v10M-16 0V92M-21 0h10M-21 92h10M282 132.500V154M277 132.500h10M277 154h10"/>
+    <text x="220" y="-20">44 cm</text>
+    <text transform="translate(-24 46) rotate(-90)">9 cm</text>
+    <text x="220" y="50">Leder</text>
+    <text class="links" x="296" y="147">2 cm hoch</text>
+    <text class="rechts" x="158" y="147">Von der Seite</text>
+  </svg>
+</template>
+
+<template id="zeichnung-monitorstaender">
+  <svg viewBox="-72 -46 690 434" role="img" aria-label="Monitorständer von oben und von vorn: 60 cm breit, 22 cm tief, 11 cm hoch, Mittelfach 30,8 cm breit">
+    <g class="form">
+      <rect width="600" height="220" rx="30"/>
+      <path d="M3 262H597Q600 262 600 265V369Q600 372 597 372H454V291Q454 277 440 277H160Q146 277 146 291V372H3Q0 372 0 369V265Q0 262 3 262Z"/>
+      <rect x="17" y="277" width="117" height="82" rx="14"/>
+      <rect x="466" y="277" width="117" height="82" rx="14"/>
+      <rect x="467.5" y="278.5" width="114" height="79" rx="12.8"/>
+      <circle cx="524.5" cy="318" r="7"/>
+    </g>
+    <path class="licht-leiste" d="M166 281H286M314 281H434"/>
+    <path class="mass" d="M0-18H600M0-24v12M600-24v12M-20 0V220M-26 0h12M-26 220h12M-20 262V372M-26 262h12M-26 372h12M146 352H454M146 346v12M454 346v12"/>
+    <text x="300" y="-26">60 cm</text>
+    <text transform="translate(-30 110) rotate(-90)">22 cm</text>
+    <text transform="translate(-30 317) rotate(-90)">11 cm</text>
+    <text x="300" y="115">Platz für den Bildschirm</text>
+    <text x="75.5" y="323">Fach</text>
+    <text x="524.5" y="349">Schublade</text>
+    <text x="300" y="306">Licht</text>
+    <text x="300" y="342">30,8 cm</text>
+  </svg>
+</template>
+
+<!-- Zeile mit einem Produkt: Warenkorb, Bestellung, Danke-Seite -->
+<template id="vorlage-zeile">
+  <li class="zeile-produkt">
+    <img alt="" width="120" height="84" loading="lazy">
+    <div><b></b><span class="zeilenholz"></span><span class="anzahl"></span></div>
+    <span class="zeilenpreis"></span>
+  </li>
+</template>
+<template id="vorlage-menge">
+  <div class="menge">
+    <button type="button">−</button><span aria-live="polite"></span><button type="button">+</button>
+    <button class="entfernen" type="button">Entfernen</button>
+  </div>
+</template>
+
+<template id="vorlage-nichts">
+  <article class="blatt schmal">
+    <h1 tabindex="-1">Hier fehlt noch etwas</h1>
+    <p>Ihr Warenkorb ist leer. Wählen Sie zuerst ein Produkt aus.</p>
+    <p><a class="weiter" href="#produkte">Produkte ansehen</a></p>
+  </article>
+</template>
+
+<template id="vorlage-bestellung">
+  <article class="blatt">
+    <h1 tabindex="-1">Ihre Bestellung</h1>
+    <div class="spalten">
+      <section aria-label="Warenkorb">
+        <ul class="liste"></ul>
+        <p class="gesamt"><span>Summe</span> <span class="summe"></span></p>
+      </section>
+      <form novalidate>
+        <p class="feld">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="fehler-name">
+          <span class="fehler" id="fehler-name" role="alert"></span>
+        </p>
+        <p class="feld">
+          <label for="email">E-Mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="fehler-email">
+          <span class="fehler" id="fehler-email" role="alert"></span>
+        </p>
+        <p class="feld">
+          <label for="strasse">Straße und Hausnummer</label>
+          <input id="strasse" name="strasse" type="text" autocomplete="street-address" maxlength="120" required aria-describedby="fehler-strasse">
+          <span class="fehler" id="fehler-strasse" role="alert"></span>
+        </p>
+        <div class="ortszeile">
+        <p class="feld">
+          <label for="plz">PLZ</label>
+          <input id="plz" name="plz" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="fehler-plz">
+          <span class="fehler" id="fehler-plz" role="alert"></span>
+        </p>
+        <p class="feld">
+          <label for="ort">Ort</label>
+          <input id="ort" name="ort" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="fehler-ort">
+          <span class="fehler" id="fehler-ort" role="alert"></span>
+        </p>
+        </div>
+        <!-- Falle für Spam-Programme: Menschen sehen dieses Feld nicht -->
+        <p class="falle" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <p class="klein">Das ist eine Demo: Es gibt keine Zahlung und keine Lieferung. Eine erfundene Adresse genügt. Nur die E-Mail-Adresse muss stimmen, sonst kommen die beiden E-Mails nicht an.</p>
+        <p class="klein">Mit dem Absenden willigen Sie ein, dass Ihre Angaben für diese Demo gespeichert werden. Das können Sie jederzeit widerrufen. Mehr dazu unter <a href="#datenschutz">Datenschutz</a>.</p>
+        <p class="sendefehler" role="alert"></p>
+        <button class="weiter absenden" type="submit">Demo-Bestellung absenden</button>
+      </form>
+    </div>
+  </article>
+</template>
+
+<template id="vorlage-danke">
+  <article class="blatt">
+    <h1 tabindex="-1">Danke, <span class="wer"></span>!</h1>
+    <div class="spalten">
+      <div>
+        <div class="echt">
+          <p>Wir haben Ihnen eine E-Mail geschickt. Öffnen Sie sie und klicken Sie auf „Bestellung bestätigen“. Danach kommt die zweite E-Mail mit dem Holzpass zu Ihren Produkten.</p>
+          <p class="klein">Keine E-Mail da? Sehen Sie bitte auch im Spam-Ordner nach.</p>
+        </div>
+        <div class="vorschau">
+          <p>Vorschau: Es wurde nichts gesendet und nichts gespeichert, deshalb kommt keine E-Mail. Die Seiten, auf die später die Links aus den E-Mails führen, können Sie hier schon ansehen.</p>
+          <p><a class="weiter" href="#bestaetigen">Bestätigung ansehen</a></p>
+          <p><a class="weiter" href="#bewertung">Bewertung ansehen</a></p>
+        </div>
+        <p class="klein">Das ist ein Demo-Projekt. Sie bezahlen nichts und bekommen keine Ware.</p>
+        <p><a class="weiter" href="#start">Zur Startseite</a></p>
+      </div>
+      <section aria-label="Ihre Bestellung">
+        <ul class="liste"></ul>
+        <p class="gesamt"><span>Summe</span> <span class="summe"></span></p>
+      </section>
+    </div>
+  </article>
+</template>
+
+<!-- data-stand steuert, welcher Teil zu sehen ist -->
+<template id="vorlage-bestaetigung">
+  <article class="blatt schmal" data-stand="laeuft">
+    <h1 tabindex="-1">Bestellung bestätigen</h1>
+    <div aria-live="polite">
+      <p data-bei="laeuft">Einen Moment, Ihre Bestellung wird bestätigt …</p>
+      <p data-bei="fertig">Ihre Bestellung ist bestätigt. Die zweite E-Mail mit dem Holzpass ist unterwegs.</p>
+      <p data-bei="fehler">Das hat leider nicht geklappt. Prüfen Sie bitte die Verbindung und versuchen Sie es noch einmal.</p>
+      <p data-bei="ohne-code">Der Link ist unvollständig. Öffnen Sie ihn bitte direkt aus der E-Mail.</p>
+    </div>
+    <p data-bei="fehler"><button class="weiter nochmal" type="button">Noch einmal versuchen</button></p>
+    <p data-bei="fertig ohne-code"><a class="weiter" href="#start">Zur Startseite</a></p>
+  </article>
+</template>
+
+<template id="vorlage-bewertung">
+  <article class="blatt schmal" data-stand="offen">
+    <h1 tabindex="-1">Wie war die Bestellung?</h1>
+    <form data-bei="offen" novalidate>
+      <fieldset class="sterne">
+        <legend>Ihre Bewertung für den Bestellvorgang</legend>
+        <label><input type="radio" name="sterne" value="1"><span>1 Stern</span></label>
+        <label><input type="radio" name="sterne" value="2"><span>2 Sterne</span></label>
+        <label><input type="radio" name="sterne" value="3"><span>3 Sterne</span></label>
+        <label><input type="radio" name="sterne" value="4"><span>4 Sterne</span></label>
+        <label><input type="radio" name="sterne" value="5"><span>5 Sterne</span></label>
+      </fieldset>
+      <p class="feld"><label for="kommentar">Kommentar, wenn Sie möchten</label><textarea id="kommentar" name="kommentar" rows="4" maxlength="500"></textarea></p>
+      <p class="sendefehler" role="alert"></p>
+      <button class="weiter absenden" type="submit">Bewertung senden</button>
+    </form>
+    <p data-bei="fertig" role="status">Vielen Dank, Ihre Bewertung ist angekommen.</p>
+    <p data-bei="ohne-code">Der Link ist unvollständig. Öffnen Sie ihn bitte direkt aus der E-Mail.</p>
+    <p data-bei="fertig ohne-code"><a class="weiter" href="#start">Zur Startseite</a></p>
+  </article>
+</template>
+
+<template id="vorlage-datenschutz">
+  <article class="blatt text-seite">
+    <h1 tabindex="-1">Datenschutz</h1>
+    <p>Tregard ist ein Demo-Projekt für ein Portfolio. Es gibt keinen Verkauf, keine Werbung und keine Auswertung Ihres Verhaltens. Hier steht, welche Daten trotzdem anfallen.</p>
+    <h2>Verantwortlich</h2>
+    <p>Vlad Velykyi, Deutschland<br><a href="mailto:velykyi.vladyslav1@gmail.com">velykyi.vladyslav1@gmail.com</a></p>
+    <h2>Beim Aufruf der Website</h2>
+    <p>Die Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc. (USA). GitHub speichert dabei Ihre IP-Adresse aus Sicherheitsgründen. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und erreichbaren Website (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+    <h2>Im Speicher Ihres Browsers</h2>
+    <p>Der Warenkorb wird nur in Ihrem Browser gespeichert, damit er beim Neuladen nicht verschwindet. Nach dem Absenden merkt sich der Browser außerdem Ihren Namen und die Bestellung für die Danke-Seite, bis Sie den Tab schließen. Das ist für diese Funktionen nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Cookies setzt diese Website nicht.</p>
+    <h2>Bei einer Demo-Bestellung</h2>
+    <p>Wenn Sie das Formular absenden, werden Name, E-Mail-Adresse, Anschrift und die gewählten Produkte gespeichert. Dazu kommen später Ihre Bestätigung und, wenn Sie möchten, Ihre Bewertung. Die Daten dienen nur dazu, den Ablauf einer Bestellung zu zeigen und Ihnen zwei E-Mails zu schicken. Eine erfundene Anschrift genügt.</p>
+    <p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit per E-Mail widerrufen, dann werden Ihre Daten gelöscht. Was bis dahin geschehen ist, bleibt rechtmäßig.</p>
+    <p>Diese Dienste verarbeiten die Daten:</p>
+    <ul>
+      <li>Make, ein Dienst von Celonis, nimmt die Bestellung an und verschickt die E-Mails. Das Konto liegt in der EU-Region von Make.</li>
+      <li>Google speichert die Bestellung in einer Tabelle (Google Sheets) und versendet die E-Mails (Gmail). Dabei können Daten in die USA gelangen.</li>
+    </ul>
+    <p>Die Daten werden spätestens nach 30 Tagen gelöscht.</p>
+    <h2>Ihre Rechte</h2>
+    <p>Sie können Auskunft über Ihre Daten verlangen, sie berichtigen, löschen, einschränken oder übertragen lassen und der Verarbeitung widersprechen. Eine E-Mail genügt. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
+    <p class="klein">Stand: Dezember 2026</p>
+    <p><a class="weiter" href="#start">Zur Startseite</a></p>
+  </article>
+</template>
+
+<script type="module" src="js/seite.js"></script>
+</body>
+</html>
